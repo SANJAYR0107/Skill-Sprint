@@ -1,0 +1,84 @@
+{
+  "runId": "CHAOS_RUN_20260218T171041Z",
+  "timestamp": "2026-02-18T17:14:56.474Z",
+  "environment": "unknown",
+  "apiBaseUrl": "http://127.0.0.1:5000",
+  "overallPass": false,
+  "preDrill": {
+    "label": "pre_drill",
+    "timestamp": "20260218T171042Z",
+    "apiBaseUrl": "http://127.0.0.1:5000",
+    "healthCode": 200,
+    "readyCode": 200,
+    "metricsCode": 200,
+    "queueDepth": 0,
+    "activeJobs": 0,
+    "judgeJobFailuresTotal": 0,
+    "files": {
+      "health": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/health_pre_drill_20260218T171042Z.json",
+      "ready": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/ready_pre_drill_20260218T171042Z.json",
+      "metrics": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/metrics_pre_drill_20260218T171042Z.prom"
+    }
+  },
+  "postDrill": {
+    "label": "post_drill",
+    "timestamp": "20260218T171450Z",
+    "apiBaseUrl": "http://127.0.0.1:5000",
+    "healthCode": 200,
+    "readyCode": 200,
+    "metricsCode": 200,
+    "queueDepth": 0,
+    "activeJobs": 0,
+    "judgeJobFailuresTotal": 0,
+    "files": {
+      "health": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/health_post_drill_20260218T171450Z.json",
+      "ready": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/ready_post_drill_20260218T171450Z.json",
+      "metrics": "C:/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/metrics_post_drill_20260218T171450Z.prom"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "API Process Crash",
+      "pass": false,
+      "skipped": false,
+      "startedAt": "2026-02-18T17:10:46Z",
+      "endedAt": "2026-02-18T17:10:50Z",
+      "readinessFailMs": -1,
+      "recoveryMs": -1,
+      "snapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_post_api_crash.json"
+    },
+    {
+      "name": "Judge Worker Crash",
+      "pass": true,
+      "skipped": false,
+      "startedAt": "2026-02-18T17:14:31Z",
+      "endedAt": "2026-02-18T17:14:49Z",
+      "judgeFailuresBefore": 0,
+      "judgeFailuresAfter": 0,
+      "preSnapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_pre_judge_worker_crash.json",
+      "snapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_post_judge_worker_recovery.json"
+    },
+    {
+      "name": "Mongo Connectivity",
+      "pass": false,
+      "skipped": true,
+      "startedAt": "2026-02-18T17:14:26Z",
+      "endedAt": "2026-02-18T17:14:26Z",
+      "readinessFailMs": -1,
+      "recoveryMs": -1,
+      "outageSnapshot": "",
+      "snapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_post_mongo_recovery.json"
+    },
+    {
+      "name": "Redis Outage",
+      "pass": false,
+      "skipped": false,
+      "startedAt": "2026-02-18T17:10:55Z",
+      "endedAt": "2026-02-18T17:14:20Z",
+      "readinessFailMs": -1,
+      "recoveryMs": 2668,
+      "outageSnapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_redis_outage.json",
+      "snapshot": "/c/Users/sanja/OneDrive/Desktop/SkillSprint/SkillSprint/deploy/reports/metrics/snapshot_post_redis_recovery.json"
+    }
+  ]
+}

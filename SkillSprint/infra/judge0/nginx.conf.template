@@ -1,0 +1,77 @@
+# Rate limit zones (http context)
+map $request_method $limit_key_post {
+  default "";
+  POST $binary_remote_addr;
+}
+map $request_method $limit_key_get {
+  default "";
+  GET $binary_remote_addr;
+}
+
+limit_req_zone $binary_remote_addr zone=judge_rl_default:10m rate=${JUDGE_RATE_LIMIT};
+limit_req_zone $limit_key_post zone=judge_rl_submit:10m rate=${JUDGE_RATE_LIMIT_SUBMIT};
+limit_req_zone $limit_key_get zone=judge_rl_submit_get:10m rate=${JUDGE_RATE_LIMIT_SUBMIT_GET};
+limit_req_zone $limit_key_post zone=judge_rl_submit_batch:10m rate=${JUDGE_RATE_LIMIT_SUBMIT_BATCH};
+limit_req_zone $binary_remote_addr zone=judge_rl_lang:10m rate=${JUDGE_RATE_LIMIT_LANG};
+limit_req_zone $limit_key_post zone=judge_rl_global:10m rate=${JUDGE_RATE_LIMIT_GLOBAL};
+include /etc/nginx/conf.d/allow_cidr.conf;
+
+server {
+  listen 8080;
+  client_max_body_size 2m;
+
+  set $auth_token "${JUDGE_AUTH_TOKEN}";
+  if ($auth_token = "") { return 500; }
+  if ($http_x_auth_token != $auth_token) { return 401; }
+
+  # IP allowlist (regex, optional). If no allowlist is provided, allow all.
+  set $allowlist "${JUDGE_ALLOWLIST}";
+  set $allow_ok 0;
+  if ($allowlist = "") { set $allow_ok 1; }
+  if ($remote_addr = $allowlist) { set $allow_ok 1; }
+  if ($remote_addr ~* $allowlist) { set $allow_ok 1; }
+  if ($allow_ok = 0) { return 403; }
+
+  # IP allowlist (CIDR, optional) via geo in allow_cidr.conf.
+  if ($allow_cidr = 0) { return 403; }
+
+  location = /languages {
+    limit_req zone=judge_rl_lang burst=${JUDGE_RATE_BURST_LANG} nodelay;
+    proxy_pass http://judge0:2358;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location = /submissions/batch {
+    limit_req zone=judge_rl_submit_batch burst=${JUDGE_RATE_BURST_SUBMIT_BATCH} nodelay;
+    limit_req zone=judge_rl_global burst=${JUDGE_RATE_BURST_GLOBAL} nodelay;
+    limit_req zone=judge_rl_submit_get burst=${JUDGE_RATE_BURST_SUBMIT_GET} nodelay;
+    proxy_pass http://judge0:2358;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location /submissions {
+    limit_req zone=judge_rl_submit burst=${JUDGE_RATE_BURST_SUBMIT} nodelay;
+    limit_req zone=judge_rl_global burst=${JUDGE_RATE_BURST_GLOBAL} nodelay;
+    limit_req zone=judge_rl_submit_get burst=${JUDGE_RATE_BURST_SUBMIT_GET} nodelay;
+    proxy_pass http://judge0:2358;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location / {
+    limit_req zone=judge_rl_default burst=${JUDGE_RATE_BURST} nodelay;
+    proxy_pass http://judge0:2358;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}

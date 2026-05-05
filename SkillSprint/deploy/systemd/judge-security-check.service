@@ -1,0 +1,12 @@
+[Unit]
+Description=SkillSprint Judge VM Security Verification
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/skillsprint/SkillSprint
+ExecStart=/bin/bash /opt/skillsprint/SkillSprint/deploy/scripts/run-judge-security-check.sh
+
+[Install]
+WantedBy=multi-user.target

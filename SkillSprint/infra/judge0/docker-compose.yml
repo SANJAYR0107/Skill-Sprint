@@ -1,0 +1,121 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-judge0}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-judge0}
+      POSTGRES_DB: ${POSTGRES_DB:-judge0}
+    volumes:
+      - judge0_pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+
+  judge0:
+    image: judge0/judge0:1.13.1-extra
+    restart: unless-stopped
+    mem_limit: 1024m
+    cpus: 1.5
+    pids_limit: 512
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-judge0}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-judge0}
+      POSTGRES_DB: ${POSTGRES_DB:-judge0}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ENABLE_WAIT_RESULT: "false"
+      ENABLE_BASE64_ENCODING: "true"
+      MAX_CPU_TIME: ${MAX_CPU_TIME:-3}
+      MAX_MEMORY: ${MAX_MEMORY:-256000}
+      MAX_STACK: ${MAX_STACK:-128000}
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-1024}
+      MAX_PROCESSES_AND_OR_THREADS: ${MAX_PROCESSES_AND_OR_THREADS:-30}
+      MAX_EXTRA_MEMORY: ${MAX_EXTRA_MEMORY:-0}
+      MAX_OPEN_FILES: ${MAX_OPEN_FILES:-64}
+      MAX_SUBMISSION_TIMEOUT: ${MAX_SUBMISSION_TIMEOUT:-10}
+
+  workers:
+    image: judge0/judge0:1.13.1-extra
+    restart: unless-stopped
+    privileged: true
+    mem_limit: 2048m
+    cpus: 2.0
+    pids_limit: 1024
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-judge0}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-judge0}
+      POSTGRES_DB: ${POSTGRES_DB:-judge0}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ENABLE_WAIT_RESULT: "false"
+      ENABLE_BASE64_ENCODING: "true"
+      MAX_CPU_TIME: ${MAX_CPU_TIME:-3}
+      MAX_MEMORY: ${MAX_MEMORY:-256000}
+      MAX_STACK: ${MAX_STACK:-128000}
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-1024}
+      MAX_PROCESSES_AND_OR_THREADS: ${MAX_PROCESSES_AND_OR_THREADS:-30}
+      MAX_EXTRA_MEMORY: ${MAX_EXTRA_MEMORY:-0}
+      MAX_OPEN_FILES: ${MAX_OPEN_FILES:-64}
+      MAX_SUBMISSION_TIMEOUT: ${MAX_SUBMISSION_TIMEOUT:-10}
+    command: /api/scripts/workers
+
+  gateway:
+    image: nginx:alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 128
+    depends_on:
+      - judge0
+    ports:
+      - "${JUDGE_BIND_IP:-127.0.0.1}:${JUDGE_PORT:-2358}:8080"
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    env_file:
+      - .env
+    environment:
+      JUDGE_AUTH_TOKEN: ${JUDGE_AUTH_TOKEN:-change_me}
+    command:
+      - /bin/sh
+      - -c
+      - |
+        apk add --no-cache gettext
+          if [ -n "$JUDGE_ALLOWLIST_CIDR" ]; then
+            echo 'geo $$allow_cidr {' > /etc/nginx/conf.d/allow_cidr.conf
+            echo "  default 0;" >> /etc/nginx/conf.d/allow_cidr.conf
+            for cidr in $JUDGE_ALLOWLIST_CIDR; do
+              echo "  $$cidr 1;" >> /etc/nginx/conf.d/allow_cidr.conf
+            done
+            echo "}" >> /etc/nginx/conf.d/allow_cidr.conf
+          else
+            echo 'geo $$allow_cidr { default 1; }' > /etc/nginx/conf.d/allow_cidr.conf
+          fi
+          envsubst '$$JUDGE_AUTH_TOKEN $$JUDGE_ALLOWLIST $$JUDGE_RATE_LIMIT $$JUDGE_RATE_LIMIT_SUBMIT $$JUDGE_RATE_LIMIT_SUBMIT_GET $$JUDGE_RATE_LIMIT_SUBMIT_BATCH $$JUDGE_RATE_LIMIT_LANG $$JUDGE_RATE_LIMIT_GLOBAL $$JUDGE_RATE_BURST $$JUDGE_RATE_BURST_SUBMIT $$JUDGE_RATE_BURST_SUBMIT_GET $$JUDGE_RATE_BURST_SUBMIT_BATCH $$JUDGE_RATE_BURST_GLOBAL $$JUDGE_RATE_BURST_LANG' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+        nginx -g 'daemon off;'
+
+volumes:
+  judge0_pg:

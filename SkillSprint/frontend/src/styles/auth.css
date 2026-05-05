@@ -1,0 +1,172 @@
+.auth-bg {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--page-bg);
+  font-family: "Sora", sans-serif;
+}
+
+.auth-card {
+  background: var(--surface);
+  padding: 38px;
+  width: 360px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--line);
+  backdrop-filter: none;
+}
+
+.auth-card-large {
+  width: 380px;
+}
+
+.auth-card h2 {
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 26px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition: all var(--motion-medium) var(--motion-ease);
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: var(--surface-strong);
+}
+
+.auth-card input::placeholder {
+  color: #7f93ab;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--motion-medium) var(--motion-ease);
+}
+
+.auth-card button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Auth Links */
+.auth-links {
+  text-align: center;
+}
+
+.auth-links p {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.privacy-consent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.privacy-consent input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.auth-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--motion-medium) var(--motion-ease);
+}
+
+.auth-links a:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0;
+  text-decoration: none;
+  transition: color var(--motion-medium) var(--motion-ease);
+}
+
+.link-btn:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+.forgot-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 15px;
+  padding: 12px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: all var(--motion-medium) var(--motion-ease);
+}
+
+.forgot-btn:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+
+.back-btn {
+  margin-top: 20px;
+  background: #334155;
+}
+
+.back-btn:hover {
+  box-shadow: 0 8px 16px rgba(51, 65, 85, 0.25);
+}

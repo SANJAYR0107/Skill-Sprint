@@ -1,0 +1,328 @@
+﻿.courses {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.courses-hero {
+  background: linear-gradient(135deg, rgba(12, 43, 49, 0.92) 0%, rgba(15, 30, 44, 0.95) 65%, rgba(21, 27, 44, 0.92) 100%);
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(4, 14, 24, 0.5);
+  margin-bottom: 22px;
+}
+
+.courses-hero h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.courses-hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.course-detail-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-detail-meta span {
+  border: 1px solid rgba(20, 225, 216, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: rgba(20, 225, 216, 0.08);
+}
+
+.support-error {
+  color: #ff9d9d;
+  margin: 10px 0 16px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.courses-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.courses-actions button {
+  border: none;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  color: #041016;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 10px 22px rgba(6, 14, 24, 0.45);
+  transition: transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px rgba(6, 14, 24, 0.55);
+}
+
+.course-card p {
+  color: var(--muted);
+}
+
+.course-progress {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 12px 0 8px;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 14px;
+}
+
+.course-continue-card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 225, 216, 0.25);
+  background: radial-gradient(120% 120% at 0% 0%, rgba(20, 225, 216, 0.1), transparent 60%),
+    var(--surface);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.course-continue-card p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.course-deadline-card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 225, 216, 0.25);
+  background: radial-gradient(120% 120% at 0% 0%, rgba(72, 159, 183, 0.14), transparent 60%),
+    var(--surface);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.course-deadline-card p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.deadline-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.deadline-controls input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+.deadline-state {
+  font-size: 0.88rem;
+}
+
+.deadline-state.ontrack {
+  color: #8bffbf;
+}
+
+.deadline-state.behind {
+  color: #ffd88f;
+}
+
+.deadline-state.overdue {
+  color: #ff9d9d;
+}
+
+.course-tools {
+  margin-bottom: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.course-tools input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 12px;
+}
+
+.course-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-filter-group button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.course-filter-group button.active {
+  border-color: rgba(20, 225, 216, 0.45);
+  color: var(--accent);
+  background: rgba(20, 225, 216, 0.12);
+}
+
+.lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 22px rgba(6, 14, 24, 0.45);
+}
+
+.lesson-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-head h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.lesson-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-pin {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.lesson-pin.active {
+  border-color: rgba(244, 166, 58, 0.45);
+  color: #f4a63a;
+  background: rgba(244, 166, 58, 0.12);
+}
+
+.lesson-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  text-transform: capitalize;
+}
+
+.lesson-status.done {
+  background: rgba(46, 213, 115, 0.15);
+  color: #8bffbf;
+  border-color: rgba(46, 213, 115, 0.35);
+}
+
+.lesson-status.locked {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.lesson-status.open {
+  background: rgba(20, 225, 216, 0.12);
+  color: var(--accent);
+  border-color: rgba(20, 225, 216, 0.35);
+}
+
+.lesson-problems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.lesson-problems a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border: 1px solid rgba(20, 225, 216, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.locked-link {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.lesson-btn {
+  border: none;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  color: #041016;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .course-continue-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .course-deadline-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lesson-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

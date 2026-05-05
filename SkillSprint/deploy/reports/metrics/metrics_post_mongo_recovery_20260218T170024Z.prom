@@ -1,0 +1,222 @@
+# HELP skillsprint_process_cpu_user_seconds_total Total user CPU time spent in seconds.
+# TYPE skillsprint_process_cpu_user_seconds_total counter
+skillsprint_process_cpu_user_seconds_total 4.218
+
+# HELP skillsprint_process_cpu_system_seconds_total Total system CPU time spent in seconds.
+# TYPE skillsprint_process_cpu_system_seconds_total counter
+skillsprint_process_cpu_system_seconds_total 4.249999999999999
+
+# HELP skillsprint_process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE skillsprint_process_cpu_seconds_total counter
+skillsprint_process_cpu_seconds_total 8.468000000000002
+
+# HELP skillsprint_process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE skillsprint_process_start_time_seconds gauge
+skillsprint_process_start_time_seconds 1771433744
+
+# HELP skillsprint_process_resident_memory_bytes Resident memory size in bytes.
+# TYPE skillsprint_process_resident_memory_bytes gauge
+skillsprint_process_resident_memory_bytes 135254016
+
+# HELP skillsprint_nodejs_eventloop_lag_seconds Lag of event loop in seconds.
+# TYPE skillsprint_nodejs_eventloop_lag_seconds gauge
+skillsprint_nodejs_eventloop_lag_seconds 0.0043133
+
+# HELP skillsprint_nodejs_eventloop_lag_min_seconds The minimum recorded event loop delay.
+# TYPE skillsprint_nodejs_eventloop_lag_min_seconds gauge
+skillsprint_nodejs_eventloop_lag_min_seconds 0.00991232
+
+# HELP skillsprint_nodejs_eventloop_lag_max_seconds The maximum recorded event loop delay.
+# TYPE skillsprint_nodejs_eventloop_lag_max_seconds gauge
+skillsprint_nodejs_eventloop_lag_max_seconds 0.020905983
+
+# HELP skillsprint_nodejs_eventloop_lag_mean_seconds The mean of the recorded event loop delays.
+# TYPE skillsprint_nodejs_eventloop_lag_mean_seconds gauge
+skillsprint_nodejs_eventloop_lag_mean_seconds 0.015394693119999999
+
+# HELP skillsprint_nodejs_eventloop_lag_stddev_seconds The standard deviation of the recorded event loop delays.
+# TYPE skillsprint_nodejs_eventloop_lag_stddev_seconds gauge
+skillsprint_nodejs_eventloop_lag_stddev_seconds 0.0008981982046190169
+
+# HELP skillsprint_nodejs_eventloop_lag_p50_seconds The 50th percentile of the recorded event loop delays.
+# TYPE skillsprint_nodejs_eventloop_lag_p50_seconds gauge
+skillsprint_nodejs_eventloop_lag_p50_seconds 0.015417343
+
+# HELP skillsprint_nodejs_eventloop_lag_p90_seconds The 90th percentile of the recorded event loop delays.
+# TYPE skillsprint_nodejs_eventloop_lag_p90_seconds gauge
+skillsprint_nodejs_eventloop_lag_p90_seconds 0.015802367
+
+# HELP skillsprint_nodejs_eventloop_lag_p99_seconds The 99th percentile of the recorded event loop delays.
+# TYPE skillsprint_nodejs_eventloop_lag_p99_seconds gauge
+skillsprint_nodejs_eventloop_lag_p99_seconds 0.018956287
+
+# HELP skillsprint_nodejs_active_resources Number of active resources that are currently keeping the event loop alive, grouped by async resource type.
+# TYPE skillsprint_nodejs_active_resources gauge
+skillsprint_nodejs_active_resources{type="TTYWrap"} 2
+skillsprint_nodejs_active_resources{type="TCPSocketWrap"} 7
+skillsprint_nodejs_active_resources{type="TCPServerWrap"} 1
+skillsprint_nodejs_active_resources{type="Timeout"} 2
+skillsprint_nodejs_active_resources{type="Immediate"} 1
+
+# HELP skillsprint_nodejs_active_resources_total Total number of active resources.
+# TYPE skillsprint_nodejs_active_resources_total gauge
+skillsprint_nodejs_active_resources_total 13
+
+# HELP skillsprint_nodejs_active_handles Number of active libuv handles grouped by handle type. Every handle type is C++ class name.
+# TYPE skillsprint_nodejs_active_handles gauge
+skillsprint_nodejs_active_handles{type="WriteStream"} 2
+skillsprint_nodejs_active_handles{type="Socket"} 7
+skillsprint_nodejs_active_handles{type="Server"} 1
+
+# HELP skillsprint_nodejs_active_handles_total Total number of active handles.
+# TYPE skillsprint_nodejs_active_handles_total gauge
+skillsprint_nodejs_active_handles_total 10
+
+# HELP skillsprint_nodejs_active_requests Number of active libuv requests grouped by request type. Every request type is C++ class name.
+# TYPE skillsprint_nodejs_active_requests gauge
+
+# HELP skillsprint_nodejs_active_requests_total Total number of active requests.
+# TYPE skillsprint_nodejs_active_requests_total gauge
+skillsprint_nodejs_active_requests_total 0
+
+# HELP skillsprint_nodejs_heap_size_total_bytes Process heap size from Node.js in bytes.
+# TYPE skillsprint_nodejs_heap_size_total_bytes gauge
+skillsprint_nodejs_heap_size_total_bytes 59027456
+
+# HELP skillsprint_nodejs_heap_size_used_bytes Process heap size used from Node.js in bytes.
+# TYPE skillsprint_nodejs_heap_size_used_bytes gauge
+skillsprint_nodejs_heap_size_used_bytes 57243016
+
+# HELP skillsprint_nodejs_external_memory_bytes Node.js external memory size in bytes.
+# TYPE skillsprint_nodejs_external_memory_bytes gauge
+skillsprint_nodejs_external_memory_bytes 22372384
+
+# HELP skillsprint_nodejs_heap_space_size_total_bytes Process heap space size total from Node.js in bytes.
+# TYPE skillsprint_nodejs_heap_space_size_total_bytes gauge
+skillsprint_nodejs_heap_space_size_total_bytes{space="read_only"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="new"} 1048576
+skillsprint_nodejs_heap_space_size_total_bytes{space="old"} 44331008
+skillsprint_nodejs_heap_space_size_total_bytes{space="code"} 2621440
+skillsprint_nodejs_heap_space_size_total_bytes{space="shared"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="trusted"} 5009408
+skillsprint_nodejs_heap_space_size_total_bytes{space="shared_trusted"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="new_large_object"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="large_object"} 5853184
+skillsprint_nodejs_heap_space_size_total_bytes{space="code_large_object"} 163840
+skillsprint_nodejs_heap_space_size_total_bytes{space="shared_large_object"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="shared_trusted_large_object"} 0
+skillsprint_nodejs_heap_space_size_total_bytes{space="trusted_large_object"} 0
+
+# HELP skillsprint_nodejs_heap_space_size_used_bytes Process heap space size used from Node.js in bytes.
+# TYPE skillsprint_nodejs_heap_space_size_used_bytes gauge
+skillsprint_nodejs_heap_space_size_used_bytes{space="read_only"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="new"} 496112
+skillsprint_nodejs_heap_space_size_used_bytes{space="old"} 43730728
+skillsprint_nodejs_heap_space_size_used_bytes{space="code"} 2419712
+skillsprint_nodejs_heap_space_size_used_bytes{space="shared"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="trusted"} 4634128
+skillsprint_nodejs_heap_space_size_used_bytes{space="shared_trusted"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="new_large_object"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="large_object"} 5802672
+skillsprint_nodejs_heap_space_size_used_bytes{space="code_large_object"} 163520
+skillsprint_nodejs_heap_space_size_used_bytes{space="shared_large_object"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="shared_trusted_large_object"} 0
+skillsprint_nodejs_heap_space_size_used_bytes{space="trusted_large_object"} 0
+
+# HELP skillsprint_nodejs_heap_space_size_available_bytes Process heap space size available from Node.js in bytes.
+# TYPE skillsprint_nodejs_heap_space_size_available_bytes gauge
+skillsprint_nodejs_heap_space_size_available_bytes{space="read_only"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="new"} 552400
+skillsprint_nodejs_heap_space_size_available_bytes{space="old"} 486112
+skillsprint_nodejs_heap_space_size_available_bytes{space="code"} 201408
+skillsprint_nodejs_heap_space_size_available_bytes{space="shared"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="trusted"} 373872
+skillsprint_nodejs_heap_space_size_available_bytes{space="shared_trusted"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="new_large_object"} 1048576
+skillsprint_nodejs_heap_space_size_available_bytes{space="large_object"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="code_large_object"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="shared_large_object"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="shared_trusted_large_object"} 0
+skillsprint_nodejs_heap_space_size_available_bytes{space="trusted_large_object"} 0
+
+# HELP skillsprint_nodejs_version_info Node.js version info.
+# TYPE skillsprint_nodejs_version_info gauge
+skillsprint_nodejs_version_info{version="v24.13.0",major="24",minor="13",patch="0"} 1
+
+# HELP skillsprint_nodejs_gc_duration_seconds Garbage collection duration by kind, one of major, minor, incremental or weakcb.
+# TYPE skillsprint_nodejs_gc_duration_seconds histogram
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.001",kind="minor"} 8
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.01",kind="minor"} 16
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.1",kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_bucket{le="1",kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_bucket{le="2",kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_bucket{le="5",kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_sum{kind="minor"} 0.031209100008010863
+skillsprint_nodejs_gc_duration_seconds_count{kind="minor"} 17
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.001",kind="incremental"} 0
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.01",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.1",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="1",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="2",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="5",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_sum{kind="incremental"} 0.004966500043869018
+skillsprint_nodejs_gc_duration_seconds_count{kind="incremental"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.001",kind="major"} 0
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.01",kind="major"} 0
+skillsprint_nodejs_gc_duration_seconds_bucket{le="0.1",kind="major"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="1",kind="major"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="2",kind="major"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="5",kind="major"} 2
+skillsprint_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="major"} 2
+skillsprint_nodejs_gc_duration_seconds_sum{kind="major"} 0.10693970000743866
+skillsprint_nodejs_gc_duration_seconds_count{kind="major"} 2
+
+# HELP skillsprint_http_request_duration_seconds HTTP request duration in seconds
+# TYPE skillsprint_http_request_duration_seconds histogram
+skillsprint_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/health",status_code="200"} 4
+skillsprint_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="1",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="5",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_sum{method="GET",route="/health",status_code="200"} 0.0118131
+skillsprint_http_request_duration_seconds_count{method="GET",route="/health",status_code="200"} 5
+skillsprint_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/ready",status_code="200"} 10
+skillsprint_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/ready",status_code="200"} 40
+skillsprint_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="1",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="5",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/ready",status_code="200"} 43
+skillsprint_http_request_duration_seconds_sum{method="GET",route="/ready",status_code="200"} 0.25732939999999993
+skillsprint_http_request_duration_seconds_count{method="GET",route="/ready",status_code="200"} 43
+
+# HELP skillsprint_http_requests_total Total number of HTTP requests
+# TYPE skillsprint_http_requests_total counter
+skillsprint_http_requests_total{method="GET",route="/health",status_code="200"} 5
+skillsprint_http_requests_total{method="GET",route="/ready",status_code="200"} 43
+
+# HELP skillsprint_http_5xx_total Total number of 5xx HTTP responses
+# TYPE skillsprint_http_5xx_total counter
+
+# HELP skillsprint_judge_queue_depth Current judge queue depth
+# TYPE skillsprint_judge_queue_depth gauge
+skillsprint_judge_queue_depth{driver="memory"} 0
+
+# HELP skillsprint_judge_active_jobs Current number of active judge workers/jobs
+# TYPE skillsprint_judge_active_jobs gauge
+skillsprint_judge_active_jobs{driver="memory"} 0
+
+# HELP skillsprint_judge_job_failures_total Total number of failed judge jobs
+# TYPE skillsprint_judge_job_failures_total counter

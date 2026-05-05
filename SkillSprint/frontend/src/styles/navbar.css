@@ -1,0 +1,103 @@
+.navbar {
+  height: 68px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid var(--line);
+  animation: navbar-fade var(--motion-slow) var(--motion-ease-out);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--ink);
+  letter-spacing: 0.4px;
+  position: relative;
+  text-shadow: none;
+  animation: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  padding: 8px 2px;
+  transition: color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease),
+    text-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+  text-shadow: none;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-fast) var(--motion-ease);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: #ff7b5f;
+  border: none;
+  border-radius: 10px;
+  color: #140905;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@keyframes navbar-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    animation: none;
+  }
+
+  .nav-links a {
+    transition: none;
+  }
+
+  .nav-links a::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,1 @@
+{"status":"ready","service":"skillsprint-backend","timestamp":"2026-02-18T16:56:33.318Z","requestId":"9d5be926-8d34-4463-be2e-49141fb8bd63","dependencies":{"mongo":{"ready":true,"writablePrimary":true,"latencyMs":6},"redis":{"ok":true,"driver":"memory","redisConfigured":false,"status":"not_required"}}}

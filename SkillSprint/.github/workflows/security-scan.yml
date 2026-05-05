@@ -1,0 +1,60 @@
+name: Security Scan
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  backend-security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Verify lockfile integrity
+        # npm ci must not mutate lockfile in CI; fail if package-lock drift is introduced.
+        run: git diff --exit-code -- backend/package-lock.json
+
+      - name: Audit high severity vulnerabilities
+        working-directory: backend
+        # Fail CI on high/critical dependency findings so vulnerable packages are not merged silently.
+        run: npm audit --audit-level=high
+
+  frontend-security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Verify frontend lockfile integrity
+        # Keep frontend dependency graph reproducible; CI must not silently rewrite lockfiles.
+        run: git diff --exit-code -- frontend/package-lock.json
+
+      - name: Audit frontend high severity vulnerabilities
+        working-directory: frontend
+        run: npm audit --audit-level=high

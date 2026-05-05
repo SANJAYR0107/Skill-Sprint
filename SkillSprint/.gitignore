@@ -1,0 +1,12 @@
+# Secrets
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Node artifacts
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Logs
+*.log

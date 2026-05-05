@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Judge VM Security Verification every 6 hours
+
+[Timer]
+OnBootSec=10m
+OnUnitActiveSec=6h
+Unit=judge-security-check.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

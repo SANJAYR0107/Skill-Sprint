@@ -1,0 +1,231 @@
+﻿.planner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.planner-hero {
+  background: linear-gradient(135deg, rgba(12, 43, 49, 0.92) 0%, rgba(15, 30, 44, 0.95) 65%, rgba(21, 27, 44, 0.92) 100%);
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(4, 14, 24, 0.5);
+  margin-bottom: 24px;
+}
+
+.planner-hero h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.planner-hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.planner-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 22px rgba(6, 14, 24, 0.45);
+}
+
+.planner-field {
+  display: grid;
+  gap: 8px;
+}
+
+.planner-field label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.planner-field select,
+.planner-field input {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--ink);
+  padding: 10px 12px;
+}
+
+.planner-btn {
+  grid-column: 1 / -1;
+  border: none;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  color: #041016;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.planner-error {
+  margin-top: 12px;
+  color: #fca5a5;
+}
+
+.planner-results {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 22px rgba(6, 14, 24, 0.45);
+}
+
+.plan-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.plan-meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.plan-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.plan-item {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+}
+
+.plan-range {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.plan-item h4 {
+  margin: 6px 0 4px;
+  color: var(--ink);
+}
+
+.plan-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.plan-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.ai-summary {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--muted);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: "Sora", sans-serif;
+}
+
+.plan-days {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.day-card {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  display: grid;
+  gap: 12px;
+}
+
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.day-head h4 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.day-section {
+  display: grid;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(8, 14, 26, 0.6);
+  border: 1px solid var(--line);
+}
+
+.task-row a,
+.task-row span {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.task-row button {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  color: #041016;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-row button.done {
+  background: rgba(20, 225, 216, 0.2);
+  color: var(--accent);
+  border: 1px solid rgba(20, 225, 216, 0.4);
+}
+
+.done-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 225, 216, 0.35);
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
